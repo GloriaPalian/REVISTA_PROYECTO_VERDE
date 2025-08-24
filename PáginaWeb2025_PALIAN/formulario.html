@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Revista digital sobre tecnología verde, energías limpias e innovación ambiental.">
+  <title>Proyecto Verde - Formulario de Compromiso Ambiental</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ===== CENTRADO Y ESTILO FORMULARIO ===== */
+    form {
+      max-width: 800px;
+      width: 95%;
+      margin: 30px auto;
+      padding: 20px;
+      border: 2px solid #034d1c;
+      background-color: #e6f9d5;
+      border-radius: 10px;
+      color: #034d1c;
+    }
+
+    .select, .input-text, textarea {
+      display: block;
+      margin: 6px auto;
+      padding: 6px;
+      width: 90%;
+      max-width: 600px;
+      border: 1px solid #026937;
+      border-radius: 6px;
+      font-size: 1em;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    input[type="submit"] {
+      background-color: #026937;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto 0;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #034d1c;
+    }
+
+    #mensajeRegistro {
+      display: none;
+      color: green;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <img src="imagenes/logoPV1.png" alt="Logo Proyecto Verde" class="logo">
+      <h1>Revista Proyecto Verde</h1>
+    </div>
+    <nav>
+      <ul class="menu">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="tecnologia.html">Tecnología Verde</a></li>
+        <li><a href="energias.html">Energías Limpias</a></li>
+        <li><a href="cuidado.html">Cuidado del Planeta</a></li>
+        <li><a href="formulario.html" class="active">Formulario</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <form id="formRegistro" action="https://formsubmit.co/09908914@iestpluisnegreiros.edu.pe" method="POST">
+      <h2 style="text-align:center;">
+        <span style="font-size: 36px;">🌎</span>
+        ¡Comprométete con el Planeta!
+        <span style="font-size: 36px;">💚</span>
+      </h2>
+
+      <!-- Campos de ejemplo -->
+      <h4>Comentarios o sugerencias:</h4>
+      <textarea name="comentarios" rows="5" placeholder="Escribe aquí tus ideas o sugerencias..." required></textarea>
+
+      <input type="hidden" name="_next" value="https://tusitio.com/formulario.html">
+      <input type="hidden" name="_captcha" value="false">
+
+      <input type="submit" value="Enviar Compromiso">
+
+      <div id="mensajeRegistro">¡Gracias por registrarte! 🌱</div>
+      <p style="text-align:center;"><a href="index.html">← Volver al inicio</a></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Proyecto Verde - Creado por <span class="autor">Gloria Palian</span></p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('formRegistro');
+    const mensaje = document.getElementById('mensajeRegistro');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Evita recarga
+      mensaje.style.display = 'block'; // Muestra mensaje
+      form.reset(); // Limpia formulario
+
+      setTimeout(() => {
+        mensaje.style.display = 'none'; // Oculta mensaje tras 5 segundos
+      }, 5000);
+
+      // Envía formulario a FormSubmit
+      fetch(form.action, {
+        method: form.method,
+        body: new FormData(form)
+      }).then(() => {
+        console.log("Formulario enviado a FormSubmit");
+      }).catch(err => console.error("Error al enviar: ", err));
+    });
+  </script>
+</body>
+</html>
